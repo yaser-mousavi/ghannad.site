@@ -1,2 +1,4 @@
 .chip { display: inline-flex; align-items: center; gap: 8px; }
 .chip svg { flex-shrink: 0; }
+.submit-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.submit-row .btn { flex: 1; text-align: center; }
