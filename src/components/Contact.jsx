@@ -20,6 +20,23 @@ const buildMessage = (v) =>
     .filter(Boolean)
     .join("\n");
 
+function copyText(text) {
+  try {
+    const ta = document.createElement("textarea");
+    ta.value = text;
+    ta.setAttribute("readonly", "");
+    ta.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+    document.body.appendChild(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand("copy");
+    document.body.removeChild(ta);
+    return ok;
+  } catch {
+    return false;
+  }
+}
+
 function validate(v) {
   const e = {};
   if (!v.name.trim()) e.name = "نام را وارد کنید";
@@ -33,11 +50,18 @@ export default function Contact() {
   const [values, setValues] = useState(empty);
   const [errors, setErrors] = useState({});
   const [sent, setSent] = useState(false);
+  const [draft, setDraft] = useState("");
+  const [copied, setCopied] = useState(false);
 
   const onChange = (e) => {
     let { name, value } = e.target;
     if (name === "mobile") value = toEnglishDigits(value).replace(/\D/g, "").slice(0, 11);
     setValues((v) => ({ ...v, [name]: value }));
+  };
+
+  const copyDraft = (text) => {
+    if (copyText(text)) return setCopied(true);
+    navigator.clipboard?.writeText(text).then(() => setCopied(true)).catch(() => {});
   };
 
   const onSubmit = (e) => {
@@ -51,8 +75,10 @@ export default function Contact() {
     const text = buildMessage(values);
 
     if (via === "telegram" && telegram) {
+      setCopied(false);
+      setDraft(text);
+      copyDraft(text);
       window.open(`https://t.me/${telegram}`, "_blank", "noopener");
-      navigator.clipboard?.writeText(text).catch(() => {});
       setSent("telegram");
     } else if (whatsapp) {
       window.open(`https://wa.me/${whatsapp}?text=${encodeURIComponent(text)}`, "_blank", "noopener");
@@ -88,7 +114,17 @@ export default function Contact() {
         <div className="success" role="status">
           <h3>پیامتون آماده شد ✅</h3>
           {sent === "telegram" ? (
-            <p>پیامتون کپی شد و تلگرام باز شد. توی چت، پیام رو paste (بچسبونید) و ارسال رو بزنید تا درخواستتون به دست ما برسه.</p>
+            <>
+              <p>
+                {copied
+                  ? "پیامتون کپی شد و تلگرام باز شد. توی چت، پیام رو paste (بچسبونید) و ارسال رو بزنید."
+                  : "تلگرام باز شد. پیام زیر رو با دکمه «کپی پیام» کپی کنید، توی چت بچسبونید و ارسال رو بزنید."}
+              </p>
+              <textarea className="draft" readOnly rows="6" value={draft} onFocus={(e) => e.target.select()} />
+              <button className="btn btn-outline" onClick={() => copyDraft(draft)}>
+                {copied ? "کپی شد ✅" : "کپی پیام"}
+              </button>
+            </>
           ) : (
             <p>واتساپ باز شد. حتماً دکمه ارسال پیام رو بزنید تا درخواستتون به دست ما برسه.</p>
           )}

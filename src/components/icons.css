@@ -2,3 +2,5 @@
 .chip svg { flex-shrink: 0; }
 .submit-row { display: flex; flex-wrap: wrap; gap: 10px; }
 .submit-row .btn { flex: 1; text-align: center; }
+.success textarea.draft { width: 100%; margin: 10px 0; padding: 10px; border-radius: 8px; border: 1px solid rgba(76, 104, 102, .3); font: inherit; background: #f4f8f6; color: inherit; }
+.success .btn { margin: 4px; }
