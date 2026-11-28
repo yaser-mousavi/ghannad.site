@@ -1,5 +1,4 @@
 import { site } from "../data.js";
-import photo from "../assets/masoumeh.jpg";
 
 export default function Hero() {
   return (
@@ -15,7 +14,14 @@ export default function Hero() {
         </div>
 
         <div className="hero-photo">
-          <img src={photo} alt={site.name} />
+          <img
+            src={`${import.meta.env.BASE_URL}hero.webp`}
+            alt={site.name}
+            width="680"
+            height="816"
+            fetchpriority="high"
+            decoding="async"
+          />
         </div>
       </div>
     </section>
