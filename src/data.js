@@ -3,10 +3,10 @@ export const site = {
   tagline: "روان‌شناس بالینی | همراه شما در مسیر آرامش",
   year: "۱۴۰۴",
   contact: {
-    phone: "",
-    whatsapp: "",
-    telegram: "",
-    instagram: "",
+    phone: "09921458611",
+    whatsapp: "9921458611",
+    telegram: "Masomehghannadd",
+    instagram: "masomehghannad",
   },
 };
 
