@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { site } from "../data.js";
+import { PhoneIcon, WhatsappIcon, TelegramIcon, InstagramIcon } from "./Icons.jsx";
 
 const empty = { name: "", lastname: "", mobile: "", email: "", time: "", message: "" };
 
@@ -52,10 +53,10 @@ export default function Contact() {
       <h2 className="section-title">تماس با من</h2>
 
       <div className="quick-links">
-        {phone && <a className="chip" href={`tel:${phone}`}>📞 تماس</a>}
-        {whatsapp && <a className="chip" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">💬 واتساپ</a>}
-        {telegram && <a className="chip" href={`https://t.me/${telegram}`} target="_blank" rel="noreferrer">✈️ تلگرام</a>}
-        {instagram && <a className="chip" href={`https://instagram.com/${instagram}`} target="_blank" rel="noreferrer">📷 اینستاگرام</a>}
+        {phone && <a className="chip" href={`tel:${phone}`}><PhoneIcon /> تماس</a>}
+        {whatsapp && <a className="chip" href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer"><WhatsappIcon /> واتساپ</a>}
+        {telegram && <a className="chip" href={`https://t.me/${telegram}`} target="_blank" rel="noreferrer"><TelegramIcon /> تلگرام</a>}
+        {instagram && <a className="chip" href={`https://instagram.com/${instagram}`} target="_blank" rel="noreferrer"><InstagramIcon /> اینستاگرام</a>}
       </div>
 
       {sent ? (
